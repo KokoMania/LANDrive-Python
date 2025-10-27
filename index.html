@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LocalDrive Upload</title>
+    <style>
+      :root{
+        --bg:#0b0b0d;
+        --panel:#111316;
+        --muted:#97a0b3;
+        --accent:#4ea8ff;
+        --card:#0f1720;
+        --text:#e6eef8;
+      }
+      html,body{height:100%;}
+      body {
+        margin:0;
+        min-height:100%;
+        background:linear-gradient(180deg,var(--bg),#060607 120%);
+        color:var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        -webkit-font-smoothing:antialiased;
+        -moz-osx-font-smoothing:grayscale;
+        padding:2rem;
+        display:flex;
+        align-items:flex-start;
+        justify-content:center;
+      }
+      .container{
+        width:100%;
+        max-width:980px;
+        background:rgba(255,255,255,0.02);
+        border:1px solid rgba(255,255,255,0.03);
+        padding:1.25rem;
+        border-radius:10px;
+        box-shadow:0 6px 30px rgba(2,6,23,0.6);
+      }
+      h1,h2,h3{margin:0 0 .75rem 0}
+      .header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+      .brand{font-weight:600;letter-spacing:0.2px}
+
+      form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.75rem}
+      input[type="file"]{background:transparent;color:var(--text);}
+      input[type="submit"]{
+        background:var(--accent);
+        color:#042029;
+        border:none;padding:.5rem .75rem;border-radius:6px;font-weight:600;cursor:pointer
+      }
+      hr{border:0;border-top:1px solid rgba(255,255,255,0.04);margin:1rem 0}
+
+  /* file list */
+  ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem}
+  li{background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.006));border-radius:10px;padding:.65rem;display:flex;align-items:center;gap:.75rem;border:1px solid rgba(78,168,255,0.05);box-shadow:0 6px 20px rgba(2,6,23,0.55);transition:transform .12s ease,box-shadow .12s ease}
+  a{color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.75rem;width:100%}
+  a:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(78,168,255,0.06);outline:none}
+  /* icons */
+  .icon{width:40px;height:40px;border-radius:8px;background:linear-gradient(180deg,#f5f7fa,#e6eaef);display:flex;align-items:center;justify-content:center;color:#0b1922;font-weight:800;border:1px solid rgba(0,0,0,0.06);box-shadow:0 3px 8px rgba(2,6,23,0.35)}
+  .meta{display:flex;flex-direction:column}
+  .name{font-size:0.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+  .small{font-size:.78rem;color:var(--muted)}
+  /* filename links */
+  li a:hover .name{color:#ffffff}
+
+      @media (max-width:520px){
+        .container{padding:.75rem}
+        ul{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div>
+          <div class="brand">LocalDrive</div>
+          <div class="small">Upload and download files to your laptop</div>
+        </div>
+        <div style="text-align:right">
+          <div class="small">Serving folder: <code style="color:var(--muted)">shared/</code></div>
+        </div>
+      </div>
+
+      <h2 style="margin-top: .75rem">Upload files</h2>
+      <form enctype="multipart/form-data" method="post">
+        <input name="file" type="file" multiple>
+        <input type="submit" value="Upload">
+      </form>
+
+      <hr>
+      <h3>Files</h3>
+      <!-- The server will replace {{FILES}} with the generated file list -->
+      {{FILES}}
+    </div>
+  </body>
+</html>
